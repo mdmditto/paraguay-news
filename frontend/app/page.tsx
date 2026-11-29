@@ -15,7 +15,7 @@ const libreBaskerville = Libre_Baskerville({
 
 async function EventFeed() {
   const events = await getEvents();
-
+  const featuredEventId = 45607;
   if (events.length === 0) {
     return (
       <p className="text-gray-500">
@@ -25,11 +25,13 @@ async function EventFeed() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 2xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       {events.map((event) => (
         <article
           key={event.id}
-          className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-gray-800 shadow-md"
+          className={`group relative block h-[500px] overflow-hidden rounded-xl bg-gray-800 shadow-md ${Number(event.id) === featuredEventId
+        ? "md:col-span-2"
+        : "col-span-1"}`}
         >
           {/* Background image */}
           {event.image_url && (
@@ -65,7 +67,14 @@ async function EventFeed() {
             </div>
 
             {/* Event title */}
-            <h2 className="text-xl font-bold leading-snug">
+            <h2 className={`font-bold leading-snug 
+              ${
+                Number(event.id) === featuredEventId
+                 ? "text-3xl md:text-4xl"
+                 : "text-xl"
+                 }
+                  `}
+            >
               {event.title}
             </h2>
 
