@@ -203,7 +203,7 @@ export default function MediaDensity({
           x={margin.left}
           y={baseline - 6}
           fontSize="20"
-          font-weight="bold"
+          fontWeight="bold"
           fill="#2e4c8c"
         >
           Crítico

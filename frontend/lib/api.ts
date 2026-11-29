@@ -108,3 +108,28 @@ export async function checkApiHealth(): Promise<boolean> {
     return false;
   }
 }
+
+// ========================================
+// Ñembotavy: Get events with coverage imbalance
+// ========================================
+
+export async function getNembotavyEvents(
+  limit: number = 10,
+  offset: number = 0
+): Promise<EventCard[]> {
+
+  const response = await fetch(
+    `${API_URL}/api/events?nembotavy=true&limit=${limit}&offset=${offset}`,
+    {
+      cache: "no-store",
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch Ñembotavy events: ${response.status}`
+    );
+  }
+
+  return (await response.json()) as EventCard[];
+}

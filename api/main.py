@@ -60,6 +60,7 @@ def health():
 def list_events(
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
+    nembotavy: bool = Query(default=False),
 ):
     sql = text("""
         WITH approved_events AS (
@@ -171,26 +172,33 @@ def list_events(
 
         FROM approved_events ae
         JOIN event_stats es
-            ON es.event_id = ae.id
+          ON es.event_id = ae.id
         JOIN partisan_counts pc
-            ON pc.event_id = ae.id
+          ON pc.event_id = ae.id
+
+        WHERE (
+             NOT :nembotavy
+             OR (
+                  pc.classified_source_count > 0
+                  AND (
+                      5 * pc.colorado_count < pc.classified_source_count
+                      OR
+                      5 * pc.anticolorado_count < pc.classified_source_count
+                )
+            )
+        )
+
         ORDER BY es.latest_article_at DESC, ae.id DESC
-        LIMIT :limit OFFSET :offset
-    """)
+        LIMIT :limit OFFSET :offset""")
 
     with SessionLocal() as session:
         rows = session.execute(
             sql,
-            {"limit": limit, "offset": offset},
-        ).mappings().all()
-
-        return [dict(row) for row in rows]
-
-
-    with SessionLocal() as session:
-        rows = session.execute(
-            sql,
-            {"limit": limit, "offset": offset},
+            {
+                "limit": limit,
+                "offset": offset,
+                "nembotavy": nembotavy,
+            },
         ).mappings().all()
 
         return [dict(row) for row in rows]
