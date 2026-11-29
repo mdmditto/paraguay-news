@@ -61,6 +61,7 @@ def list_events(
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
     nembotavy: bool = Query(default=False),
+    weekly_top: bool = Query(default=False),
 ):
     sql = text("""
         WITH approved_events AS (
@@ -93,6 +94,11 @@ def list_events(
             FROM event_articles ea
             JOIN articles a
                 ON a.id = ea.article_id
+            WHERE (
+                NOT :weekly_top
+                OR COALESCE(a.published_at, a.scraped_at)
+                    BETWEEN NOW() - INTERVAL '7 days' AND NOW()
+            )
             GROUP BY ea.event_id
         ),
         event_sources AS (
@@ -105,6 +111,11 @@ def list_events(
                 ON a.id = ea.article_id
             JOIN sources s
                 ON s.id = a.source_id
+            WHERE (
+                NOT :weekly_top
+                OR COALESCE(a.published_at, a.scraped_at)
+                    BETWEEN NOW() - INTERVAL '7 days' AND NOW()
+            )
         ),
         partisan_counts AS (
             SELECT
@@ -172,24 +183,29 @@ def list_events(
 
         FROM approved_events ae
         JOIN event_stats es
-          ON es.event_id = ae.id
+            ON es.event_id = ae.id
         JOIN partisan_counts pc
-          ON pc.event_id = ae.id
-
+            ON pc.event_id = ae.id
         WHERE (
-             NOT :nembotavy
-             OR (
-                  pc.classified_source_count > 0
-                  AND (
-                      5 * pc.colorado_count < pc.classified_source_count
-                      OR
-                      5 * pc.anticolorado_count < pc.classified_source_count
+            NOT :nembotavy
+            OR (
+                pc.classified_source_count > 0
+                AND (
+                    (5 * pc.colorado_count < pc.classified_source_count
+                     AND 10 * pc.anticolorado_count > 7 * pc.classified_source_count)
+                    OR
+                    (5 * pc.anticolorado_count < pc.classified_source_count
+                     AND 10 * pc.colorado_count > 7 * pc.classified_source_count)
                 )
             )
         )
-
-        ORDER BY es.latest_article_at DESC, ae.id DESC
-        LIMIT :limit OFFSET :offset""")
+        ORDER BY
+            CASE WHEN :weekly_top THEN es.source_count END DESC NULLS LAST,
+            CASE WHEN :weekly_top THEN es.article_count END DESC NULLS LAST,
+            es.latest_article_at DESC,
+            ae.id DESC
+        LIMIT :limit OFFSET :offset
+    """)
 
     with SessionLocal() as session:
         rows = session.execute(
@@ -198,6 +214,7 @@ def list_events(
                 "limit": limit,
                 "offset": offset,
                 "nembotavy": nembotavy,
+                "weekly_top": weekly_top,
             },
         ).mappings().all()
 

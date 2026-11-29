@@ -133,3 +133,27 @@ export async function getNembotavyEvents(
 
   return (await response.json()) as EventCard[];
 }
+
+// ========================================
+// Weekly top stories
+// ========================================
+
+export async function getWeeklyTopStories(
+  limit: number = 5
+): Promise<EventCard[]> {
+
+  const response = await fetch(
+    `${API_URL}/api/events?weekly_top=true&limit=${limit}`,
+    {
+      cache: "no-store",
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch weekly top stories: ${response.status}`
+    );
+  }
+
+  return (await response.json()) as EventCard[];
+}
