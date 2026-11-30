@@ -28,7 +28,7 @@ MIN_ARTICLES = 30
 
 BASE_DIR = Path(__file__).resolve().parent
 
-RESULTS_DIR = BASE_DIR / "results"
+RESULTS_DIR = BASE_DIR / "results_after3_11"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 MODEL_PATH = (
@@ -51,7 +51,7 @@ def load_embeddings():
             a.political_probability,
             e.embedding::text AS embedding
 
-        FROM political_orientation_dataset a
+        FROM political_orientation_dataset_after3_11 a
 
         JOIN article_embeddings e
             ON a.article_id = e.article_id

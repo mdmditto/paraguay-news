@@ -1,0 +1,18 @@
+source_id,source,historical_group,political_articles_before,score_before,political_articles_after,score_after,movement
+4,HOY,Favorable,175,0.9906125,30,-1.204284,-2.1948965
+10,5Días,Favorable,144,1.7528396,191,-0.0073942607,-1.7602339
+21,Crónica,Favorable,83,0.607715,65,-0.97534794,-1.5830629
+15,La Tribuna,Favorable,372,1.293904,82,-0.16446956,-1.4583735
+17,Popular,Favorable,89,0.78282917,147,-0.36814305,-1.1509722
+11,Telefuturo,Crítico,97,-0.9275533,61,-2.0287702,-1.1012169
+14,adn,Favorable,572,0.69300586,327,-0.3615804,-1.0545863
+3,La Nación,Favorable,1060,1.0920893,724,0.13043408,-0.9616552
+16,Megacadena,Crítico,582,-0.6133132,278,-1.3467386,-0.7334254
+9,Monumental,Crítico,99,-1.2295051,57,-1.940437,-0.7109319
+19,Diario Paraguayo Noticias,Favorable,1042,1.3976485,514,0.7240628,-0.67358565
+2,Última Hora,Crítico,1373,-0.42025322,1017,-0.9827705,-0.5625173
+20,Extra,Crítico,87,-0.65398663,99,-1.1636806,-0.5096939
+22,El Poder,Crítico,45,-1.2490462,38,-1.5865861,-0.3375399
+13,Resumen de Noticias,Crítico,455,-0.4639545,376,-0.74928606,-0.28533155
+1,ABC Color,Crítico,1888,-0.5278094,1505,-0.6466285,-0.11881912
+23,El Observador,Crítico,325,-3.062741,200,-2.2599695,0.80277157

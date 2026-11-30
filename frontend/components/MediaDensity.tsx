@@ -213,7 +213,7 @@ export default function MediaDensity({
           x={width - margin.right}
           y={baseline - 6}
           fontSize="20"
-          font-weight="bold"
+          fontWeight="bold"
           textAnchor="end"
           fill="#fa2d1a"
         >
