@@ -35,6 +35,7 @@ export interface NewsArticle {
   published_at: string | null;
   source_name: string;
   source_domain: string;
+  partidario: string | null;
 }
 
 export interface EventDetail extends EventCard {

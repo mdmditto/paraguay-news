@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getEvent } from "@/lib/api";
+import ArticleCoverage from "@/components/ArticleCoverage";
 
 async function EventDetails({
   params,
@@ -35,6 +36,7 @@ async function EventDetails({
     const dateA = a.published_at
       ? new Date(a.published_at).getTime()
       : 0;
+
     const dateB = b.published_at
       ? new Date(b.published_at).getTime()
       : 0;
@@ -68,6 +70,7 @@ async function EventDetails({
         />
       )}
 
+      {/* Event summary */}
       <section className="mt-10">
         <h2 className="mb-4 text-2xl font-bold">
           Resumen del acontecimiento
@@ -78,62 +81,9 @@ async function EventDetails({
         </div>
       </section>
 
+      {/* Media coverage with political bias tabs */}
       <section className="mt-12 border-t border-slate-200 pt-8">
-        <h2 className="text-2xl font-bold">
-          Cobertura de los medios
-        </h2>
-
-        <p className="mt-2 text-sm text-slate-500">
-          {event.article_count} artículos de {event.source_count} fuentes
-        </p>
-
-        <div className="mt-6 divide-y divide-slate-200">
-          {articles.map((article) => {
-            const domain = article.source_domain
-              .replace(/^https?:\/\//, "")
-              .replace(/^www\./, "")
-              .split("/")[0];
-
-            return (
-              <div
-                key={article.id}
-                className="flex items-start gap-4 py-5"
-              >
-                <img
-                  src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`}
-                  alt=""
-                  className="mt-1 h-9 w-9 rounded object-contain"
-                />
-
-                <div>
-                  <p className="mb-1 text-sm text-slate-500">
-                    {article.source_name}
-                    {article.published_at &&
-                      ` · ${new Date(
-                        article.published_at
-                      ).toLocaleString("es-PY", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                        timeZone: "America/Asuncion",
-                      })}`}
-                  </p>
-
-                  <a
-                    href={article.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-lg font-semibold text-slate-900 hover:text-blue-700 hover:underline"
-                  >
-                    {article.title} ↗
-                  </a>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <ArticleCoverage articles={articles} />
       </section>
     </article>
   );
@@ -158,4 +108,3 @@ export default function EventPage({
     </main>
   );
 }
-
