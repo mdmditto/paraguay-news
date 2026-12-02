@@ -44,6 +44,7 @@ class ArticleItem(BaseModel):
     published_at: datetime | None
     source_name: str
     source_domain: str
+    partidario: str | None = None
 
 
 class EventDetail(EventCard):
@@ -328,23 +329,24 @@ def get_event(event_id: int):
     """)
     
     articles_sql = text("""
-        SELECT
-            a.id,
-            a.title,
-            a.url,
-            a.published_at,
-            s.name AS source_name,
-            s.domain AS source_domain
-        FROM event_articles ea
-        JOIN articles a
-            ON a.id = ea.article_id
-        JOIN sources s
-            ON s.id = a.source_id
-        WHERE ea.event_id = :event_id
-        ORDER BY
-            a.published_at DESC NULLS LAST,
-            a.scraped_at DESC,
-            a.id DESC
+    SELECT
+        a.id,
+        a.title,
+        a.url,
+        a.published_at,
+        s.name AS source_name,
+        s.domain AS source_domain,
+        s.partidario
+    FROM event_articles ea
+    JOIN articles a
+        ON a.id = ea.article_id
+    JOIN sources s
+        ON s.id = a.source_id
+    WHERE ea.event_id = :event_id
+    ORDER BY
+        a.published_at DESC NULLS LAST,
+        a.scraped_at DESC,
+        a.id DESC
     """)
 
     with SessionLocal() as session:
