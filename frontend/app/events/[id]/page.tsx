@@ -46,12 +46,7 @@ async function EventDetails({
 
   return (
     <article className="mx-auto max-w-4xl px-6 py-10">
-      <Link
-        href="/"
-        className="text-sm font-medium text-blue-700 hover:underline"
-      >
-        ← Volver al inicio
-      </Link>
+      
 
       <h1 className="mt-6 text-4xl font-bold leading-tight text-slate-900">
         {event.title}
